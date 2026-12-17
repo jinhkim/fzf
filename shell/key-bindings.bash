@@ -11,8 +11,14 @@
 # - $FZF_ALT_C_COMMAND
 # - $FZF_ALT_C_OPTS
 # include git FZF functions
-DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null && pwd )"
-source $DIR/git_functions.sh
+# Works both when this file is sourced directly and when embedded in the fzf
+# binary (eval "$(fzf --bash)"), where BASH_SOURCE is not this file's path.
+DIR="$( cd "$( dirname "${BASH_SOURCE[0]:-$HOME/.fzf/shell/x}" )" >/dev/null 2>&1 && pwd )"
+if [[ -f "$DIR/git_functions.sh" ]]; then
+  source "$DIR/git_functions.sh"
+else
+  source "$HOME/.fzf/shell/git_functions.sh"
+fi
 
 if [[ $- =~ i ]]; then
 
